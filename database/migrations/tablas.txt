@@ -1,0 +1,228 @@
+catalog.control_centers
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-status_id : integer
+
+catalog.customer_types: registros, centro de carga, y generador
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-status_id : integer
+
+catalog.customers
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-control_center_id : integer // llave foranea de catalog.control_centers
+-name : text
+-status_id : integer // llave foranea de statuses
+
+catalog.customer_users_responsible //usuarios responsables de cliente
+-user_id: integer // llave foranea de auth.users
+-customer_id: integer // llave foranea de catalog.customers
+-sede_id : integer // llave foranea de core.sedes
+no se puede repetir conbinaciónde user_id, customer_id, sede_id
+
+catalog.customer_substations
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-customer_id: integer // llave foranea de catalog.customers
+-name : text
+-status_id : integer // llave foranea de statuses
+
+catalog.station_equipments
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-station_id: integer // llave foranea de customer_substations
+-name : text
+-status_id : integer // llave foranea de statuses
+
+catalog.work_types: registros: Vivo y Muerto
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-status_id : integer
+
+catalog.shifts: registros: Matutino de 8am a 8pm y Nocturno 8pm a 8am
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-time_from : hora
+-time_to : hora
+-status_id : integer
+
+catalog.work_request_types //Emergencia, Forzada, programada,
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-days_from :
+-days_to : text //numero de dias para considerarse 0-0, 1-4, 5-en adelante
+-status_id : integer
+
+catalog.activities_types: registros Fincado, Revision, apertura de licencia, cierre de licencia, apertura de licencia de emergencia
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-status_id : integer
+
+catalog.work_request_statuses
+Programada, En revisión, -visto pero sin atender,  autorizada,reprogramada, Cancelada
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-color : text
+-status_id : integer
+
+catalog.license_statuses
+programada, abierta, cerrado,
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-color : text
+-status_id : integer
+
+catalog.control_management
+-id : biginteger
+-sede_id : integer // llave foranea de core.sedes
+-name : text
+-status_id : integer
+
+record.work_requests
+-id: biginteger
+-folio_no: integer
+-folio: text
+-user_receipt_id: integer // llave foranea de auth.users es quien finca
+-date_receipt: datetime // fecha de recepcion de solicitud hora actual
+-date_start: datetime // fecha de tentativa de licencia inicio
+-date_end: datetime // fecha de tentativa de licencia de termino
+-customer_type_id:integer // llave foranea de catalog.customer_types
+-user_responsible_id:integer // llave foranea de auth.users
+-customer_id:integer // llave foranea de catalog.customers
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-station_equipment_id:integer // llave foranea de catalog.station_equipments
+-auxiliary_equipment: text
+-work_type_id: integer // llave foranea de catalog.work_types
+-shift_id: integer // llave foranea de catalog.shifts
+-work_request_type_id: integer // llave foranea de catalog.work_request_types
+-work_request_status_id: integer // llave foranea de catalog.work_request_statuses
+-work_done: text
+-work_observations: text
+-observations_control_center: text
+-cancel_at: datetime
+-cancel_by: integer //llave foranea de auth.users
+-cancel_reason: text
+-authorized_at: datetime
+-authorized_by: integer //llave foranea de auth.users
+-rescheduled_at: datetime
+-rescheduled_by integer //llave foranea de auth.users
+-rescheduled_reason: text
+
+record.work_request_licenses
+-id: biginteger
+-work_request_id: integer // llave foranea de record.work_requests
+-folio_no: integer
+-folio: text
+-user_receipt_id: integer // llave foranea de auth.users es quien finca
+-date_receipt: datetime // fecha de recepcion de solicitud hora actual
+-date_start: datetime // fecha de tentativa de licencia inicio
+-date_end: datetime // fecha de tentativa de licencia de termino
+-customer_type_id:integer // llave foranea de catalog.customer_types
+-user_responsible_id:integer // llave foranea de auth.users
+-customer_id:integer // llave foranea de catalog.customers
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-station_equipment_id:integer // llave foranea de catalog.station_equipments
+-auxiliary_equipment: text
+-work_type_id: integer // llave foranea de catalog.work_types
+-shift_id: integer // llave foranea de catalog.shifts
+-work_request_type_id: integer // llave foranea de catalog.work_request_types
+-work_request_status_id: integer // llave foranea de catalog.work_request_statuses
+-work_done: text
+-work_observations: text
+-observations_control_center: text
+-license_status_id: integer // llave foranea de catalog.license_statuses
+-opening_at: datetime
+-opening_by: integer //llave foranea de auth.users
+-closing_at: datetime
+-closing_by: integer //llave foranea de auth.users
+
+
+catalog.event_types: // evento o sucesos, comentario, incidencias 
+-id: biginteger
+-name: text
+-status_id : integer // llave foranea de catalog.statuses
+
+
+record.work_request_licenses_events
+-id: biginteger
+-event_type_id: integer // llave foranea de catalog.event_types
+-work_request_license_id: integer // llave foranea de record.work_request_licenses
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-description: text
+-created_at: datetime
+-created_by: integer //llave foranea de auth.users
+
+
+record.report_activity
+-id: biginteger
+-work_request_id: integer // llave foranea de record.work_requests
+-work_request_json:json
+-work_request_license_id: integer // llave foranea de record.work_request_licenses
+-work_request_license_json:json
+-customer_id:integer // llave foranea de catalog.customers
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-control_management_id: integer // llave foranea de catalog.control_management
+-shift_id: integer // llave foranea de catalog.shifts
+-activity_id: integer // llave foranea de catalog.activities
+-created_at: datetime
+-created_by: integer //llave foranea de auth.users
+-closing_at: text
+-observations: text
+
+
+//------Maniobras-------
+catalog.equipment_types //in, b etc
+-id: biginteger
+-name: text
+-status_id : integer // llave foranea de catalog.statuses
+
+catalog.maneuver_staffs //Cenace, cce
+-id: biginteger
+-name: text
+-status_id : integer // llave foranea de catalog.statuses
+
+catalog.maneuver_detail_types // libranza, NORMALIZACIÓN
+-id: biginteger
+-name: text
+-status_id : integer
+
+catalog.maneuvers: // evento o sucesos, comentario, incidencias 
+-id: biginteger
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-equipment_type_id:integer // llave foranea de catalog.equipment_types
+-code: text
+-description: text
+-file: text
+-status_id : integer // llave foranea de catalog.statuses
+
+
+catalog.maneuver_details // evento o sucesos, comentario, incidencias 
+-id: biginteger
+-maneuver_id:integer // llave foranea de catalog.maneuvers
+-maneuver_detail_type_id:integer // llave foranea de catalog.maneuver_detail_types
+-customer_substation_id:integer // llave foranea de catalog.customer_substations
+-maneuver_staff_id:integer // llave foranea de catalog.maneuver_staffs
+-equipment_type_id:integer // llave foranea de catalog.equipment_types
+-code: text
+-description: text
+-status_id : integer // llave foranea de catalog.statuses
+
+
+record.work_request_license_maneuvers
+-id: biginteger
+-work_request_id: integer // llave foranea de record.work_request_licenses
+-work_request_license_id: integer // llave foranea de record.work_request_licenses
+-maneuver_id: integer // llave foranea de catalog.maneuver
+-maneuver_detail_id: integer // llave foranea de catalog.maneuver_details
+-description: text
+-created_at: datetime
+-created_by: integer //llave foranea de auth.users
